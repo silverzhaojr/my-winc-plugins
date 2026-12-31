@@ -754,6 +754,11 @@ def cmd_open_terminal(cfg, local, extra):
         fail(t("script.terminal.no_tty"))
     if not shutil.which("ssh"):
         fail(t("script.ssh.missing"))
+    target = cfg.remote or "/"
+    remote_command = (
+        "cd -- " + shlex.quote(target) + " 2>/dev/null || cd; "
+        'exec "${SHELL:-/bin/sh}" -l'
+    )
     command = ["ssh", "-t"]
     if LOGGER.level >= 2:
         command.append("-v")
@@ -761,7 +766,7 @@ def cmd_open_terminal(cfg, local, extra):
         command += ["-p", str(cfg.port)]
     if cfg.key:
         command += ["-i", cfg.key]
-    command.append(cfg.host)
+    command += [cfg.host, remote_command]
     LOGGER.debug(format_command(command))
     print(t("script.terminal.connecting", host=cfg.host, path=cfg.remote or "/"))
     sys.stdout.flush()

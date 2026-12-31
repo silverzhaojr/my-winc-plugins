@@ -14,7 +14,7 @@ First release.
 - Download directories with remote `tar`, and upload folders incrementally based on modification times. Skipped newer files are listed at the end so they can be handled individually.
 - Configure host, user, port, remote path, key, time offset and ignore rules in `.winc/ssh-sync-files.json`.
 - Download a single file or directory from a remote path, and compare directly with a remote file.
-- Open an interactive SSH terminal to the configured host in a Winc terminal tab; it uses the same SSH connection settings and allows normal interactive password, key passphrase and host key prompts. The interactive session itself is not written to the debug log.
+- Open an interactive SSH terminal to the configured host in a Winc terminal tab; it starts in `remote_path`, silently falls back to the home directory if that directory is missing or inaccessible, uses the same SSH connection settings and allows normal interactive password, key passphrase and host key prompts. The interactive session itself is not written to the debug log.
 - Chinese and English interface and command output.
 - Support remote macOS/BSD hosts with BSD `stat -f` fallback, and avoid macOS AppleDouble `._*` entries in tar directory downloads with `COPYFILE_DISABLE=1`.
 
@@ -27,7 +27,7 @@ First release.
 
 #### Other
 
-- Commands run in Winc's terminal panel so command output stays visible; if the terminal module is disabled, they fall back to background notifications.
+- Commands run in Winc's terminal panel so command output stays visible; if the terminal module is disabled, other commands fall back to background notifications. Open Remote Terminal requires the terminal panel and reports an error when it is disabled.
 - No status bar button is added, to avoid accidental uploads; commands remain available from context menus, the command palette and keybindings.
 - Comparison cache files are stored under `winc-ssh-sync-files/` in the system temporary directory; files older than 7 days are cleaned up on later comparisons. Remote copies use the `REMOTE@` prefix so diff titles distinguish the two sides.
 - Uploads use a remote temporary file and atomically replace the target; downloads use a local temporary file and atomically replace the destination, preserving file permissions and modification times when possible.
@@ -47,7 +47,7 @@ First release.
 - 使用远端 `tar` 下载目录，以及按修改时间增量上传文件夹；被跳过的较新文件会在末尾列出，方便按需单独处理。
 - 通过 `.winc/ssh-sync-files.json` 配置主机、用户、端口、远端路径、密钥、时间偏移和忽略规则。
 - 支持从远端路径下载单个文件或目录，并支持直接与远端文件比较。
-- 可在 Winc 终端标签中打开到配置主机的交互式 SSH 终端；使用相同的 SSH 连接配置，并支持交互式密码、密钥口令和主机密钥确认。交互会话内容不会写入调试日志。
+- 可在 Winc 终端标签中打开到配置主机的交互式 SSH 终端；会从 `remote_path` 启动，如果远端目录不存在或无法进入则静默回退到 home 目录；使用相同的 SSH 连接配置，并支持交互式密码、密钥口令和主机密钥确认。交互会话内容不会写入调试日志。
 - 提供中文和英文界面及命令输出。
 - 支持 macOS/BSD 远端：`stat -c` 不可用时回退到 BSD `stat -f`，并使用 `COPYFILE_DISABLE=1` 避免 macOS 在 tar 目录下载中生成 `._*` AppleDouble 条目。
 
@@ -60,7 +60,7 @@ First release.
 
 #### 其他
 
-- 命令在 Winc 的终端面板中运行，输出会保留可见；终端模块关闭时回退为后台通知。
+- 命令在 Winc 的终端面板中运行，输出会保留可见；终端模块关闭时，其他命令会回退为后台通知。打开远程终端需要终端面板，关闭时会提示错误。
 - 不添加状态栏按钮，避免误触发上传；命令仍可通过右键菜单、命令面板和快捷键使用。
 - 比较缓存在系统临时目录的 `winc-ssh-sync-files/` 下，超过 7 天的旧文件会在后续比较时自动清理。远端副本使用 `REMOTE@` 前缀，以便差异标题区分两侧。
 - 上传使用远端临时文件并原子替换目标，下载使用本地临时文件并原子替换，尽量保留文件权限和修改时间。
