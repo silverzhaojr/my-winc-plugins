@@ -17,6 +17,7 @@
   "input.remotePath.title": "远端文件或目录路径",
   "input.remotePath.description": "相对于 remote_path 的路径，例如 network 或 etc/config/network。也可以填写 remote_path 内的绝对路径。路径以 / 结尾时按目录下载，例如 etc/config/，填写 ./ 表示整个 remote_path。",
   "input.remotePath.placeholder": "network 或 etc/config/",
+  "command.create-config": "SSH: 创建同步配置",
   "command.upload-file": "SSH: 上传文件",
   "command.download-file": "SSH: 下载文件",
   "command.sync-file": "SSH: 同步文件",
@@ -86,5 +87,10 @@
   "script.upload_dir.empty": "该文件夹没有可上传的文件（可能都被忽略规则排除）",
   "script.upload_dir.done": "已上传文件夹 {path}：新增 {new} 个，更新 {updated} 个；跳过未变化 {same} 个、远端较新 {remote_newer} 个",
   "script.download_dir.local_newer_list": "已跳过本地较新的文件（如需覆盖本地，可单独下载）：",
-  "script.upload_dir.remote_newer_list": "已跳过远端较新的文件（如需覆盖远端，可单独上传）："
+  "script.upload_dir.remote_newer_list": "已跳过远端较新的文件（如需覆盖远端，可单独上传）：",
+  "script.create_config.exists": "配置文件已存在：{path}",
+  "script.create_config.template_missing": "找不到示例配置文件：{path}",
+  "script.create_config.read_failed": "读取示例配置文件失败：{error}",
+  "script.create_config.write_failed": "创建配置文件失败：{path}（{error}）",
+  "script.create_config.done": "已创建配置文件：{path}\n请按需编辑 host、remote_path 等字段并保存，然后即可使用 SSH 命令。"
 }

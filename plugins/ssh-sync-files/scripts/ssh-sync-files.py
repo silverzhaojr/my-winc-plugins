@@ -994,6 +994,40 @@ def cmd_download_dir(cfg, local, extra):
     download_remote_dir(cfg, rel_dir, remote_dir)
 
 
+def cmd_create_config(root, template):
+    target = os.path.join(os.path.realpath(root), CONFIG_FILE)
+    if os.path.exists(target):
+        fail(t("script.create_config.exists", path=target))
+    if not template:
+        template = os.path.join(PLUGIN_DIR, "ssh-sync-files.json.example")
+    try:
+        with open(template, encoding="utf-8", newline="") as f:
+            example = f.read()
+    except OSError as e:
+        if not os.path.exists(template):
+            fail(t("script.create_config.template_missing", path=template))
+        fail(t("script.create_config.read_failed", error=e))
+    try:
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+    except OSError as e:
+        fail(t("script.create_config.write_failed", path=target, error=e))
+    created = False
+    try:
+        with open(target, "x", encoding="utf-8", newline="") as f:
+            created = True
+            f.write(example)
+    except FileExistsError:
+        fail(t("script.create_config.exists", path=target))
+    except OSError as e:
+        if created:
+            try:
+                os.unlink(target)
+            except OSError:
+                pass
+        fail(t("script.create_config.write_failed", path=target, error=e))
+    print(t("script.create_config.done", path=target))
+
+
 def main():
     if len(sys.argv) < 4:
         fail(t("script.usage"))
@@ -1003,6 +1037,9 @@ def main():
     extra = sys.argv[4] if len(sys.argv) > 4 else ""
     if not os.path.isdir(root):
         fail(t("script.bad_root", path=root))
+    if action == "create-config":
+        cmd_create_config(root, extra)
+        return
     cfg = Config(root)
 
     actions = {

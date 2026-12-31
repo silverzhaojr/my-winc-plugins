@@ -10,6 +10,7 @@ First release.
 
 #### Added
 
+- Add `SSH: Create Sync Config` to create `.winc/ssh-sync-files.json` in the current local project from the bundled example and open it in Winc; it runs in the background, the example is included in packaged plugins, and an existing configuration is never overwritten.
 - Upload, download, sync and compare files over SSH. The remote side only needs a POSIX shell and common standard commands; no `scp` or SFTP required.
 - Download directories with remote `tar`, and upload folders incrementally based on modification times. Skipped newer files are listed at the end so they can be handled individually.
 - Configure host, user, port, remote path, key, time offset and ignore rules in `.winc/ssh-sync-files.json`.
@@ -27,7 +28,7 @@ First release.
 
 #### Other
 
-- Commands run in Winc's terminal panel so command output stays visible; if the terminal module is disabled, other commands fall back to background notifications. Open Remote Terminal requires the terminal panel and reports an error when it is disabled.
+- Transfer and terminal commands run in Winc's terminal panel so command output stays visible; if the terminal module is disabled, those commands fall back to background notifications. Open Remote Terminal requires the terminal panel and reports an error when it is disabled. `SSH: Create Sync Config` runs in the background and opens the created configuration directly.
 - No status bar button is added, to avoid accidental uploads; commands remain available from context menus, the command palette and keybindings.
 - Comparison cache files are stored under `winc-ssh-sync-files/` in the system temporary directory; files older than 7 days are cleaned up on later comparisons. Remote copies use the `REMOTE@` prefix so diff titles distinguish the two sides.
 - Uploads use a remote temporary file and atomically replace the target; downloads use a local temporary file and atomically replace the destination, preserving file permissions and modification times when possible.
@@ -44,6 +45,7 @@ First release.
 
 #### 新增
 
+- 新增 `SSH: 创建同步配置` 命令，可将插件自带的示例复制为当前本地项目的 `.winc/ssh-sync-files.json` 并在 Winc 中打开；该命令在后台运行，示例文件会随插件打包，已有配置不会被覆盖。
 - 通过 SSH 上传、下载、同步和比较文件，远端仅需 POSIX shell 和常用标准命令，不依赖 `scp` 或 SFTP。
 - 使用远端 `tar` 下载目录，以及按修改时间增量上传文件夹；被跳过的较新文件会在末尾列出，方便按需单独处理。
 - 通过 `.winc/ssh-sync-files.json` 配置主机、用户、端口、远端路径、密钥、时间偏移和忽略规则。
@@ -61,7 +63,7 @@ First release.
 
 #### 其他
 
-- 命令在 Winc 的终端面板中运行，输出会保留可见；终端模块关闭时，其他命令会回退为后台通知。打开远程终端需要终端面板，关闭时会提示错误。
+- 传输和终端类命令在 Winc 的终端面板中运行，输出会保留可见；终端模块关闭时，这些命令会回退为后台通知。打开远程终端需要终端面板，关闭时会提示错误。`SSH: 创建同步配置` 在后台运行并直接打开创建的配置文件。
 - 不添加状态栏按钮，避免误触发上传；命令仍可通过右键菜单、命令面板和快捷键使用。
 - 比较缓存在系统临时目录的 `winc-ssh-sync-files/` 下，超过 7 天的旧文件会在后续比较时自动清理。远端副本使用 `REMOTE@` 前缀，以便差异标题区分两侧。
 - 上传使用远端临时文件并原子替换目标，下载使用本地临时文件并原子替换，尽量保留文件权限和修改时间。

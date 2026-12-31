@@ -17,6 +17,7 @@
   "input.remotePath.title": "Remote file or directory path",
   "input.remotePath.description": "Path relative to remote_path, for example network or etc/config/network. An absolute path inside remote_path is also accepted. End the path with / to download a directory, for example etc/config/ or ./ for the whole remote_path.",
   "input.remotePath.placeholder": "network or etc/config/",
+  "command.create-config": "SSH: Create Sync Config",
   "command.upload-file": "SSH: Upload File",
   "command.download-file": "SSH: Download File",
   "command.sync-file": "SSH: Sync File",
@@ -86,5 +87,10 @@
   "script.upload_dir.empty": "No files to upload in this folder (all may be ignored)",
   "script.upload_dir.done": "Uploaded folder {path}: new {new}, updated {updated}; skipped {same} unchanged and {remote_newer} with newer remote",
   "script.download_dir.local_newer_list": "Skipped files newer locally (download individually if you want to overwrite):",
-  "script.upload_dir.remote_newer_list": "Skipped files newer on remote (upload individually if you want to overwrite):"
+  "script.upload_dir.remote_newer_list": "Skipped files newer on remote (upload individually if you want to overwrite):",
+  "script.create_config.exists": "Configuration file already exists: {path}",
+  "script.create_config.template_missing": "Example configuration not found: {path}",
+  "script.create_config.read_failed": "Failed to read example configuration: {error}",
+  "script.create_config.write_failed": "Failed to create configuration {path}: {error}",
+  "script.create_config.done": "Created configuration: {path}\nEdit host, remote_path and other fields as needed, then save it to use the SSH commands."
 }

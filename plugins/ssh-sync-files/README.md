@@ -44,7 +44,12 @@ The remote side needs an SSH-accessible POSIX shell and the following standard c
 
 ## Configuration
 
-Place `ssh-sync-files.json` under `.winc/` in the project root, i.e. `.winc/ssh-sync-files.json`. Supports `//` and `/* */` comments and trailing commas.
+Create `.winc/ssh-sync-files.json` in the project root in either of these ways:
+
+- Run `SSH: Create Sync Config` from the command palette. It copies the bundled example to `.winc/ssh-sync-files.json` in the current project and opens the new file in Winc; an existing configuration is never overwritten. It is intentionally not added to context menus so it does not clutter projects that do not use this plugin.
+- Manually open **Settings → Plugins → Add Plugin → Open Plugins Folder**, open the `silverzhaojr.ssh-sync-files/` folder, and copy `ssh-sync-files.json.example` to `.winc/ssh-sync-files.json` in the project root. The default plugin folders are `~/Library/Application Support/winc/plugins/` on macOS and `${XDG_CONFIG_HOME:-~/.config}/winc/plugins/` on Linux.
+
+The configuration file supports `//` and `/* */` comments and trailing commas. The example file is included when the plugin is installed or packed.
 
 ```json
 {
@@ -97,10 +102,11 @@ Configure these in Winc's plugin settings page. By default they apply to all pro
 
 ## Commands
 
-Commands appear in context menus and the command palette; some also have default keybindings, listed in the table below. No terminal command is needed, and no status bar button is added to avoid accidental uploads. Commands run in Winc's terminal panel (the bottom panel by default) so command output stays visible and scrollable; the terminal tab stays open after the command exits, and if the terminal module is disabled, other commands fall back to background notifications. Five commands show a native confirmation dialog before running. File commands act on the current file; folder commands act on the selected folder, or on the whole project when triggered on the project root (mapping the whole `remote_path`).
+Most commands appear in context menus and the command palette; some also have default keybindings, listed in the table below. No terminal command is needed, and no status bar button is added to avoid accidental uploads. Transfer and terminal commands run in Winc's terminal panel (the bottom panel by default) so command output stays visible and scrollable; the terminal tab stays open after the command exits, and if the terminal module is disabled, those commands fall back to background notifications. `SSH: Create Sync Config` runs in the background and opens the created file directly. Five commands show a native confirmation dialog before running. File commands act on the current file; folder commands act on the selected folder, or on the whole project when triggered on the project root (mapping the whole `remote_path`).
 
 | Command | macOS | Linux | Action |
 |---|---|---|---|
+| SSH: Create Sync Config | — | — | Copy the bundled example to `.winc/ssh-sync-files.json` in the current local project and open it in Winc; an existing configuration is not overwritten |
 | SSH: Upload File | Cmd+Ctrl+U, Cmd+Ctrl+F | Ctrl+Alt+U, Ctrl+Alt+F | Save, then upload the current file to the matching remote path |
 | SSH: Download File | Cmd+Ctrl+U, Cmd+Ctrl+O | Ctrl+Alt+U, Ctrl+Alt+O | After confirmation, overwrite the current local file with the remote file |
 | SSH: Sync File | Cmd+Ctrl+U, Cmd+Ctrl+B | Ctrl+Alt+U, Ctrl+Alt+B | Save, then after confirmation compare modification times; the newer side overwrites the older side |

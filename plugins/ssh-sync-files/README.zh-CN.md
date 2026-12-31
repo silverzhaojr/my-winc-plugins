@@ -44,7 +44,12 @@ Winc 声明式插件：把本地目录的**稀疏镜像**映射到远端目录�
 
 ## 配置
 
-在项目根目录的 `.winc/` 下放 `ssh-sync-files.json`，即 `.winc/ssh-sync-files.json`。支持 `//`、`/* */` 注释和尾随逗号。
+可以通过以下任一方式在项目根目录创建 `.winc/ssh-sync-files.json`：
+
+- 从命令面板运行 `SSH: 创建同步配置`。它会把插件自带的示例复制到当前项目的 `.winc/ssh-sync-files.json` 并在 Winc 中打开新文件，不会覆盖已有配置。该命令有意不加入右键菜单，避免干扰尚未使用本插件的项目。
+- 手动打开 **Settings → Plugins → Add Plugin → Open Plugins Folder**（设置 → 插件 → 添加插件 → 打开插件文件夹），进入 `silverzhaojr.ssh-sync-files/` 文件夹，把 `ssh-sync-files.json.example` 复制到项目根目录的 `.winc/ssh-sync-files.json`。默认插件目录：macOS 为 `~/Library/Application Support/winc/plugins/`，Linux 为 `${XDG_CONFIG_HOME:-~/.config}/winc/plugins/`。
+
+配置文件支持 `//`、`/* */` 注释和尾随逗号。示例文件在插件安装或打包时都会包含。
 
 ```json
 {
@@ -97,10 +102,11 @@ Winc 声明式插件：把本地目录的**稀疏镜像**映射到远端目录�
 
 ## 命令
 
-命令出现在右键菜单和命令面板中；部分命令带有默认快捷键，见下表。不需要在终端敲命令；不添加状态栏按钮，避免误触发上传。命令在 Winc 的终端面板（默认在底部）中运行，输出会保留并可滚动查看，命令结束后终端标签会保持打开；终端模块关闭时，其他命令会回退为后台通知。有五个命令在运行前会弹出 Winc 原生确认框。文件类命令作用于当前文件；文件夹类命令作用于右键选中的文件夹，在项目根目录上使用时作用于整个项目（对应整个 `remote_path`）。
+大部分命令出现在右键菜单和命令面板中；部分命令带有默认快捷键，见下表。不需要在终端敲命令；不添加状态栏按钮，避免误触发上传。传输和终端类命令在 Winc 的终端面板（默认在底部）中运行，输出会保留并可滚动查看，命令结束后终端标签会保持打开；终端模块关闭时，这些命令会回退为后台通知。`SSH: 创建同步配置` 在后台运行并直接打开创建的文件。有五个命令在运行前会弹出 Winc 原生确认框。文件类命令作用于当前文件；文件夹类命令作用于右键选中的文件夹，在项目根目录上使用时作用于整个项目（对应整个 `remote_path`）。
 
 | 命令 | macOS | Linux | 作用 |
 |---|---|---|---|
+| SSH: Create Sync Config | — | — | 把插件自带的示例复制到当前本地项目的 `.winc/ssh-sync-files.json` 并在 Winc 中打开；不覆盖已有配置 |
 | SSH: Upload File | Cmd+Ctrl+U, Cmd+Ctrl+F | Ctrl+Alt+U, Ctrl+Alt+F | 先保存，再上传当前文件到远端对应路径 |
 | SSH: Download File | Cmd+Ctrl+U, Cmd+Ctrl+O | Ctrl+Alt+U, Ctrl+Alt+O | 确认后用远端文件覆盖当前本地文件 |
 | SSH: Sync File | Cmd+Ctrl+U, Cmd+Ctrl+B | Ctrl+Alt+U, Ctrl+Alt+B | 先保存，确认后比较修改时间，较新一侧覆盖较旧一侧 |
