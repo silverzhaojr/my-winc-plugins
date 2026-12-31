@@ -105,7 +105,7 @@ Winc 声明式插件：把本地目录的**稀疏镜像**映射到远端目录�
 | SSH: Download File | Cmd+Ctrl+U, Cmd+Ctrl+O | Ctrl+Alt+U, Ctrl+Alt+O | 确认后用远端文件覆盖当前本地文件 |
 | SSH: Sync File | Cmd+Ctrl+U, Cmd+Ctrl+B | Ctrl+Alt+U, Ctrl+Alt+B | 先保存，确认后比较修改时间，较新一侧覆盖较旧一侧 |
 | SSH: Diff Remote File | Cmd+Ctrl+U, Cmd+Ctrl+I | Ctrl+Alt+U, Ctrl+Alt+I | 下载远端副本到缓存，用 `diffCommand` 或 `winc -d` 打开差异 |
-| SSH: Open Remote Terminal | — | — | 使用相同的 host、user、port 和密钥配置，在终端面板中打开到远端的交互式 SSH 终端 |
+| SSH: Open Remote Terminal | Cmd+Ctrl+U, Cmd+Ctrl+T | Ctrl+Alt+U, Ctrl+Alt+T | 使用相同的 host、user、port 和密钥配置，在终端面板中打开到远端的交互式 SSH 终端 |
 | SSH: Download Remote File… | — | — | 输入远端路径（相对 `remote_path`，或 `remote_path` 内的绝对路径）并确认，下载到本地镜像相同位置并打开文件；路径以 `/` 结尾时按目录下载（`./` 表示整个 `remote_path`），本地较新的文件会保留；单个文件不会覆盖已存在的本地文件 |
 | SSH: Upload Folder | Cmd+Ctrl+U, Cmd+Ctrl+R | Ctrl+Alt+U, Ctrl+Alt+R | 确认后上传所选文件夹（或项目）中远端缺失或本地较新的文件；远端较新的文件会保留，不删除远端其他文件 |
 | SSH: Download Folder | Cmd+Ctrl+U, Cmd+Ctrl+E | Ctrl+Alt+U, Ctrl+Alt+E | 确认后用 tar 下载所选文件夹对应的远端目录到本地镜像同一文件夹；本地缺失或较旧的文件写入，本地较新的文件保留 |

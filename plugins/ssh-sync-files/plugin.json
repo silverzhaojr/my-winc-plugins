@@ -403,6 +403,20 @@
         ]
       },
       {
+        "command": "open-terminal",
+        "key": "cmd+ctrl+u cmd+ctrl+t",
+        "platforms": [
+          "macos"
+        ]
+      },
+      {
+        "command": "open-terminal",
+        "key": "ctrl+alt+u ctrl+alt+t",
+        "platforms": [
+          "linux"
+        ]
+      },
+      {
         "command": "upload-dir",
         "key": "cmd+ctrl+u cmd+ctrl+r",
         "platforms": [
