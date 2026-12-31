@@ -514,21 +514,21 @@ def upload_file(cfg, local, remote):
             if remote_time
             else ""
         )
-        touch = ""
+        touch = ":"
         if remote_time:
             touch = (
                 "touch -d @{mtime} {target} 2>/dev/null || "
                 "TZ=UTC touch -t {stamp} {target} 2>/dev/null || true"
             ).format(mtime=remote_time, stamp=stamp, target=q)
         command = (
-            "mkdir -p {directory} || exit 1; "
+            "{{ mkdir -p {directory} || exit 1; "
             "mode=$(stat -c %a {target} 2>/dev/null || "
             "stat -f %Lp {target} 2>/dev/null || true); "
             "tmp={target}.winc-tmp.$$; "
             "cat > \"$tmp\" || exit 1; "
             "if [ -n \"$mode\" ]; then chmod \"$mode\" \"$tmp\" 2>/dev/null || true; fi; "
             "mv \"$tmp\" {target} || exit 1; "
-            "{touch}"
+            "{touch}; }} 2>&1"
         ).format(
             directory=directory,
             target=q,
@@ -536,7 +536,9 @@ def upload_file(cfg, local, remote):
         )
         proc = ssh_run(cfg, command, stdin_file=source)
     if proc.returncode != 0:
-        fail(t("script.upload.failed", path=remote, detail=detail_text(error_text(proc))))
+        raw = proc.stdout or proc.stderr or b""
+        detail = raw.decode("utf-8", "replace").strip()
+        fail(t("script.upload.failed", path=remote, detail=detail_text(detail)))
 
 
 def remote_mtime(cfg, remote):

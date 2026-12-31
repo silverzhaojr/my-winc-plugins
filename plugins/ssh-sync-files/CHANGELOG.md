@@ -35,6 +35,7 @@ First release.
 - File and folder commands clear SSH config port forwarding, agent/X11 forwarding, `RemoteCommand` and `LocalCommand` for predictable, side-effect-free transfers.
 - Requires Winc 0.4.0 or later. The manifest declares local macOS and Linux support; local Windows and remote Windows are not supported yet.
 - Commands run only in local Winc projects; they are unavailable in Winc Remote SSH or WSL projects because they use the plugin's local script.
+- Upload failures show the error output of the upload command instead of unrelated warnings from the remote login shell.
 - Debug output lists files skipped by folder upload/download with the reason.
 - The Download Remote File path prompt is not remembered per project because it is usually a one-off path.
 - Document that `ignore_regexes` only filters folder commands and directory traversal; explicit single-file commands are not blocked.
@@ -70,6 +71,7 @@ First release.
 - 文件和文件夹命令会清除 SSH 配置中的端口转发、agent/X11 转发、`RemoteCommand` 和 `LocalCommand`，使传输行为可预测且不产生额外副作用。
 - 需要 Winc 0.4.0 或更高版本。清单声明本机支持 macOS 和 Linux；暂不支持本地 Windows 或远端 Windows。
 - 命令仅在本机 Winc 项目中使用；由于使用插件目录中的本地脚本，在 Winc 的远程 SSH 或 WSL 项目中不可用。
+- 上传失败时显示上传命令自身的错误输出，不再混入远端登录 shell 的无关警告。
 - 调试输出会列出文件夹上传/下载中跳过的文件及原因。
 - “从远端下载文件”的路径输入通常是一次性的，因此不按项目记住该值。
 - 说明 `ignore_regexes` 只过滤文件夹命令和目录遍历，不阻止显式单文件命令。
