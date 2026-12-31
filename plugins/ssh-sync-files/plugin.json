@@ -1,0 +1,402 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "silverzhaojr.ssh-sync-files",
+  "name": "%plugin.name%",
+  "version": "0.1.0",
+  "winc": ">=0.4.0",
+  "license": "GPL-3.0-or-later",
+  "description": "%plugin.description%",
+  "categories": [
+    "tools"
+  ],
+  "platforms": [
+    "macos",
+    "linux"
+  ],
+  "permissions": [
+    {
+      "kind": "process",
+      "command": "python3",
+      "args": [
+        "${plugin:dir}/scripts/ssh-sync-files.py"
+      ]
+    },
+    {
+      "kind": "process",
+      "command": "ssh"
+    }
+  ],
+  "requires": [
+    {
+      "program": "ssh",
+      "message": "%requires.ssh%"
+    },
+    {
+      "program": "python3",
+      "message": "%requires.python3%"
+    }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "diffCommand",
+        "title": "%setting.diffCommand.title%",
+        "description": "%setting.diffCommand.description%",
+        "type": "string",
+        "default": "",
+        "placeholder": "%setting.diffCommand.placeholder%"
+      },
+      {
+        "key": "debug",
+        "title": "%setting.debug.title%",
+        "description": "%setting.debug.description%",
+        "type": "choice",
+        "default": "0",
+        "options": [
+          "0",
+          "1",
+          "2"
+        ],
+        "optionLabels": [
+          "%setting.debug.option.0%",
+          "%setting.debug.option.1%",
+          "%setting.debug.option.2%"
+        ]
+      },
+      {
+        "key": "debugLogFile",
+        "title": "%setting.debugLogFile.title%",
+        "description": "%setting.debugLogFile.description%",
+        "type": "string",
+        "default": "",
+        "placeholder": "%setting.debugLogFile.placeholder%"
+      }
+    ],
+    "inputs": [
+      {
+        "key": "remotePath",
+        "title": "%input.remotePath.title%",
+        "description": "%input.remotePath.description%",
+        "type": "text",
+        "placeholder": "%input.remotePath.placeholder%",
+        "remember": false
+      }
+    ],
+    "commands": [
+      {
+        "id": "upload-file",
+        "title": "%command.upload-file%",
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "upload-file",
+          "${file:path}",
+          "${project:root}"
+        ],
+        "shell": false,
+        "in": "terminal",
+        "save": "file",
+        "when": {
+          "projectFiles": [
+            ".winc/ssh-sync-files.json"
+          ],
+          "remote": false
+        },
+        "env": {
+          "SSH_SYNC_FILES_DEBUG": "${setting:debug}",
+          "SSH_SYNC_FILES_DEBUG_LOG_FILE": "${setting:debugLogFile}"
+        }
+      },
+      {
+        "id": "download-file",
+        "title": "%command.download-file%",
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "download-file",
+          "${file:path}",
+          "${project:root}"
+        ],
+        "shell": false,
+        "in": "terminal",
+        "confirm": "%confirm.download-file%",
+        "when": {
+          "projectFiles": [
+            ".winc/ssh-sync-files.json"
+          ],
+          "remote": false
+        },
+        "env": {
+          "SSH_SYNC_FILES_DEBUG": "${setting:debug}",
+          "SSH_SYNC_FILES_DEBUG_LOG_FILE": "${setting:debugLogFile}"
+        }
+      },
+      {
+        "id": "sync-file",
+        "title": "%command.sync-file%",
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "sync-file",
+          "${file:path}",
+          "${project:root}"
+        ],
+        "shell": false,
+        "in": "terminal",
+        "save": "file",
+        "when": {
+          "projectFiles": [
+            ".winc/ssh-sync-files.json"
+          ],
+          "remote": false
+        },
+        "confirm": "%confirm.sync-file%",
+        "env": {
+          "SSH_SYNC_FILES_DEBUG": "${setting:debug}",
+          "SSH_SYNC_FILES_DEBUG_LOG_FILE": "${setting:debugLogFile}"
+        }
+      },
+      {
+        "id": "compare-file",
+        "title": "%command.compare-file%",
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "compare-file",
+          "${file:path}",
+          "${project:root}"
+        ],
+        "shell": false,
+        "in": "terminal",
+        "when": {
+          "projectFiles": [
+            ".winc/ssh-sync-files.json"
+          ],
+          "remote": false
+        },
+        "env": {
+          "SSH_SYNC_FILES_DEBUG": "${setting:debug}",
+          "SSH_SYNC_FILES_DEBUG_LOG_FILE": "${setting:debugLogFile}",
+          "SSH_SYNC_FILES_DIFF_COMMAND": "${setting:diffCommand}"
+        }
+      },
+      {
+        "id": "download-remote",
+        "title": "%command.download-remote%",
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "download-remote",
+          "",
+          "${project:root}",
+          "${input:remotePath}"
+        ],
+        "shell": false,
+        "in": "terminal",
+        "when": {
+          "projectFiles": [
+            ".winc/ssh-sync-files.json"
+          ],
+          "remote": false
+        },
+        "confirm": "%confirm.download-remote%",
+        "env": {
+          "SSH_SYNC_FILES_DEBUG": "${setting:debug}",
+          "SSH_SYNC_FILES_DEBUG_LOG_FILE": "${setting:debugLogFile}"
+        }
+      },
+      {
+        "id": "download-dir",
+        "title": "%command.download-dir%",
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "download-dir",
+          "${file:path}",
+          "${project:root}"
+        ],
+        "shell": false,
+        "in": "terminal",
+        "confirm": "%confirm.download-dir%",
+        "when": {
+          "projectFiles": [
+            ".winc/ssh-sync-files.json"
+          ],
+          "remote": false
+        },
+        "env": {
+          "SSH_SYNC_FILES_DEBUG": "${setting:debug}",
+          "SSH_SYNC_FILES_DEBUG_LOG_FILE": "${setting:debugLogFile}"
+        }
+      },
+      {
+        "id": "upload-dir",
+        "title": "%command.upload-dir%",
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "upload-dir",
+          "${file:path}",
+          "${project:root}"
+        ],
+        "shell": false,
+        "in": "terminal",
+        "save": "all",
+        "confirm": "%confirm.upload-dir%",
+        "when": {
+          "projectFiles": [
+            ".winc/ssh-sync-files.json"
+          ],
+          "remote": false
+        },
+        "env": {
+          "SSH_SYNC_FILES_DEBUG": "${setting:debug}",
+          "SSH_SYNC_FILES_DEBUG_LOG_FILE": "${setting:debugLogFile}"
+        }
+      }
+    ],
+    "menus": [
+      {
+        "command": "upload-file",
+        "where": [
+          "file",
+          "editor",
+          "tab"
+        ]
+      },
+      {
+        "command": "download-file",
+        "where": [
+          "file",
+          "editor",
+          "tab"
+        ]
+      },
+      {
+        "command": "sync-file",
+        "where": [
+          "file",
+          "editor",
+          "tab"
+        ]
+      },
+      {
+        "command": "compare-file",
+        "where": [
+          "file",
+          "editor",
+          "tab"
+        ]
+      },
+      {
+        "command": "download-remote",
+        "where": [
+          "folder",
+          "project"
+        ]
+      },
+      {
+        "command": "download-dir",
+        "where": [
+          "folder",
+          "project"
+        ]
+      },
+      {
+        "command": "upload-dir",
+        "where": [
+          "folder",
+          "project"
+        ]
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "upload-file",
+        "key": "cmd+ctrl+u cmd+ctrl+f",
+        "platforms": [
+          "macos"
+        ]
+      },
+      {
+        "command": "upload-file",
+        "key": "ctrl+alt+u ctrl+alt+f",
+        "platforms": [
+          "linux"
+        ]
+      },
+      {
+        "command": "download-file",
+        "key": "cmd+ctrl+u cmd+ctrl+o",
+        "platforms": [
+          "macos"
+        ]
+      },
+      {
+        "command": "download-file",
+        "key": "ctrl+alt+u ctrl+alt+o",
+        "platforms": [
+          "linux"
+        ]
+      },
+      {
+        "command": "sync-file",
+        "key": "cmd+ctrl+u cmd+ctrl+b",
+        "platforms": [
+          "macos"
+        ]
+      },
+      {
+        "command": "sync-file",
+        "key": "ctrl+alt+u ctrl+alt+b",
+        "platforms": [
+          "linux"
+        ]
+      },
+      {
+        "command": "compare-file",
+        "key": "cmd+ctrl+u cmd+ctrl+i",
+        "platforms": [
+          "macos"
+        ]
+      },
+      {
+        "command": "compare-file",
+        "key": "ctrl+alt+u ctrl+alt+i",
+        "platforms": [
+          "linux"
+        ]
+      },
+      {
+        "command": "upload-dir",
+        "key": "cmd+ctrl+u cmd+ctrl+r",
+        "platforms": [
+          "macos"
+        ]
+      },
+      {
+        "command": "upload-dir",
+        "key": "ctrl+alt+u ctrl+alt+r",
+        "platforms": [
+          "linux"
+        ]
+      },
+      {
+        "command": "download-dir",
+        "key": "cmd+ctrl+u cmd+ctrl+e",
+        "platforms": [
+          "macos"
+        ]
+      },
+      {
+        "command": "download-dir",
+        "key": "ctrl+alt+u ctrl+alt+e",
+        "platforms": [
+          "linux"
+        ]
+      }
+    ]
+  }
+}

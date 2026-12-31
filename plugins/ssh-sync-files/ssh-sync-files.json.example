@@ -1,0 +1,38 @@
+{
+  // SSH hostname, IP address, or a Host alias from ~/.ssh/config
+  "host": "example.com",
+
+  // SSH user; optional, defaults to User in the ssh config or the default user name
+  "user": "deploy",
+
+  // SSH port; optional, defaults to Port in the ssh config (22 by default)
+  "port": 22,
+
+  // Remote root directory, corresponding to the local project root
+  "remote_path": "/srv/app/config",
+
+  // Optional: path to the SSH private key, supports ~; defaults to ssh-agent or IdentityFile in the ssh config
+  // "ssh_key_file": "~/.ssh/id_ed25519",
+
+  // Optional: how many hours the remote clock is ahead of/behind the local clock; may be negative (remote time = local time + this value)
+  // Example: 2 if the remote is 2 hours ahead, -1 if 1 hour behind; omit when both clocks agree
+  // Used for mtime comparison and converted in both directions for upload/download
+  // "remote_time_offset_in_hours": 0,
+
+  // Ignore rules, an array of regular expressions; rules matching paths at the project root start with "/" (directories end with "/")
+  // Only filters folder commands and directory traversal; single-file commands on an explicitly opened file are still allowed
+  // Nothing is ignored by default; the rules below exclude .git/ at any level, top-level .winc/, temporary upload files, and common VCS/cache/system files
+  "ignore_regexes": [
+    "/\\.git/",
+    "^/\\.winc/",
+    "\\.winc-tmp$",
+    "/\\.svn/",
+    "/\\.hg/",
+    "/\\.venv/",
+    "/__pycache__/",
+    "\\.pyc$",
+    "\\.DS_Store$",
+    "Thumbs\\.db$",
+    "desktop\\.ini$"
+  ]
+}
