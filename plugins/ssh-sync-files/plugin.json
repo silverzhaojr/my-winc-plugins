@@ -183,6 +183,29 @@
         }
       },
       {
+        "id": "open-terminal",
+        "title": "%command.open-terminal%",
+        "command": "python3",
+        "args": [
+          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "open-terminal",
+          "",
+          "${project:root}"
+        ],
+        "shell": false,
+        "in": "terminal",
+        "when": {
+          "projectFiles": [
+            ".winc/ssh-sync-files.json"
+          ],
+          "remote": false
+        },
+        "env": {
+          "SSH_SYNC_FILES_DEBUG": "${setting:debug}",
+          "SSH_SYNC_FILES_DEBUG_LOG_FILE": "${setting:debugLogFile}"
+        }
+      },
+      {
         "id": "download-remote",
         "title": "%command.download-remote%",
         "command": "python3",
@@ -288,6 +311,16 @@
           "file",
           "editor",
           "tab"
+        ]
+      },
+      {
+        "command": "open-terminal",
+        "where": [
+          "file",
+          "editor",
+          "tab",
+          "folder",
+          "project"
         ]
       },
       {

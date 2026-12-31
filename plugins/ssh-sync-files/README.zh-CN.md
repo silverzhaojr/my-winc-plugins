@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文
 
-Winc 声明式插件：把本地目录的**稀疏镜像**映射到远端目录，通过 SSH 上传、下载、同步和比较文件。典型用法是本地只放远端目录中常用的配置文件，与远端目录保持相同的相对路径，在 Winc 本地搜索、编辑，需要时直接右键上传或与远端比较。
+Winc 声明式插件：把本地目录的**稀疏镜像**映射到远端目录，通过 SSH 上传、下载、同步和比较文件，并可打开远程终端。典型用法是本地只放远端目录中常用的配置文件，与远端目录保持相同的相对路径，在 Winc 本地搜索、编辑，需要时直接右键上传或与远端比较。
 
 传输**不依赖 `scp`**，远端也**不需要 SFTP 子系统**。本机需要 `PATH` 中有 `ssh`（OpenSSH 客户端）和 `python3`，远端能通过 SSH 执行普通 POSIX shell 命令。仅在 `diffCommand` 留空、使用默认差异功能时才需要 `winc` 命令行工具。
 
@@ -105,6 +105,7 @@ Winc 声明式插件：把本地目录的**稀疏镜像**映射到远端目录�
 | SSH: Download File | Cmd+Ctrl+U, Cmd+Ctrl+O | Ctrl+Alt+U, Ctrl+Alt+O | 确认后用远端文件覆盖当前本地文件 |
 | SSH: Sync File | Cmd+Ctrl+U, Cmd+Ctrl+B | Ctrl+Alt+U, Ctrl+Alt+B | 先保存，确认后比较修改时间，较新一侧覆盖较旧一侧 |
 | SSH: Diff Remote File | Cmd+Ctrl+U, Cmd+Ctrl+I | Ctrl+Alt+U, Ctrl+Alt+I | 下载远端副本到缓存，用 `diffCommand` 或 `winc -d` 打开差异 |
+| SSH: Open Remote Terminal | — | — | 使用相同的 host、user、port 和密钥配置，在终端面板中打开到远端的交互式 SSH 终端 |
 | SSH: Download Remote File… | — | — | 输入远端路径（相对 `remote_path`，或 `remote_path` 内的绝对路径）并确认，下载到本地镜像相同位置并打开文件；路径以 `/` 结尾时按目录下载（`./` 表示整个 `remote_path`），本地较新的文件会保留；单个文件不会覆盖已存在的本地文件 |
 | SSH: Upload Folder | Cmd+Ctrl+U, Cmd+Ctrl+R | Ctrl+Alt+U, Ctrl+Alt+R | 确认后上传所选文件夹（或项目）中远端缺失或本地较新的文件；远端较新的文件会保留，不删除远端其他文件 |
 | SSH: Download Folder | Cmd+Ctrl+U, Cmd+Ctrl+E | Ctrl+Alt+U, Ctrl+Alt+E | 确认后用 tar 下载所选文件夹对应的远端目录到本地镜像同一文件夹；本地缺失或较旧的文件写入，本地较新的文件保留 |
@@ -119,6 +120,7 @@ Winc 声明式插件：把本地目录的**稀疏镜像**映射到远端目录�
 - `ignore_regexes` 匹配的是相对于项目根目录的路径（前面加 `/`，目录末尾再加 `/`），不是本地绝对路径，也不是远端绝对路径。它只作用于文件夹命令和目录下载：文件夹遍历时会跳过被忽略的文件，被忽略的文件夹不能作为文件夹命令目标。单文件命令不受限制——例如显式打开 `.git/config` 后，仍然可以上传、下载、同步或比较它。默认不忽略任何文件；示例配置列出了 `.git/`、`.winc/`、VCS、Python 缓存、临时文件和系统文件等常见规则，可按项目需要增删。
 - 配置了 `remote_time_offset_in_hours` 时，按“远端时间 = 本地时间 + 偏移”换算 mtime：远端时钟快填正数、慢填负数。比较和同步时以此判断新旧，上传写回远端 mtime 时加上偏移，下载到本地时扣除偏移。
 - `SSH: Diff Remote File`（与远端文件比较）在配置插件设置 `diffCommand` 时使用该外部工具（`{local}` 为本地文件，`{remote}` 为远端临时文件）；未配置时依赖 Winc 命令行 `winc`。默认打开差异时远端副本在左、本地文件在右。远端副本保存在系统临时目录的 `winc-ssh-sync-files/` 下，超过 7 天的旧比较文件会在之后比较时自动清理。远端副本会加上 `REMOTE@` 前缀（例如 `REMOTE@app.ini`），以便差异标题区分远端和本地文件。仅当 `diffCommand` 留空且找不到 `winc` 命令时，远端副本会保留并提示路径；如果配置了 `diffCommand` 但无法启动，命令会直接报错。
+- `SSH: Open Remote Terminal`（打开远程终端）会在 Winc 终端标签中打开交互式 `ssh -t` 会话并登录到 `host`（使用 `user`、`port` 和 `ssh_key_file`，省略项沿用 OpenSSH 配置或默认值）。与文件命令不同，它不传 `BatchMode=yes`，因此密码、密钥口令和主机密钥提示都可以正常交互。它启动普通登录 shell，连接时会显示 `remote_path`。开启调试日志时会记录 `ssh` 命令行，但不会记录交互会话内容。如果 Winc 的终端模块未开启，命令会提示需要终端面板，而不会启动会话。
 - 开启插件设置 `debug` 后会在输出中以 `ssh-sync-files debug:` 前缀打印 `ssh` 命令和结果，级别 `2` 会给 `ssh` 加上 `-v` 输出详细连接日志。配置 `debugLogFile` 后，调试输出和最终错误信息会追加写入日志文件；成功结果不会写入。
 
 ## 许可证

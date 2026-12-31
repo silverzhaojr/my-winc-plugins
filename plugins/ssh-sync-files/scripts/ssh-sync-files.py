@@ -747,6 +747,32 @@ def cmd_compare_file(cfg, local, extra):
         print(t("script.compare.no_winc", path=cached))
 
 
+def cmd_open_terminal(cfg, local, extra):
+    if extra:
+        fail(t("script.extra_unexpected", action="open-terminal"))
+    if not (sys.stdin.isatty() and sys.stdout.isatty()):
+        fail(t("script.terminal.no_tty"))
+    if not shutil.which("ssh"):
+        fail(t("script.ssh.missing"))
+    command = ["ssh", "-t"]
+    if LOGGER.level >= 2:
+        command.append("-v")
+    if cfg.port is not None:
+        command += ["-p", str(cfg.port)]
+    if cfg.key:
+        command += ["-i", cfg.key]
+    command.append(cfg.host)
+    LOGGER.debug(format_command(command))
+    print(t("script.terminal.connecting", host=cfg.host, path=cfg.remote or "/"))
+    sys.stdout.flush()
+    try:
+        os.execvp("ssh", command)
+    except FileNotFoundError:
+        fail(t("script.ssh.missing"))
+    except OSError as e:
+        fail(t("script.ssh.start_failed", error=e))
+
+
 def cmd_download_remote(cfg, local, extra):
     if extra.strip().replace("\\", "/").endswith("/"):
         rel_dir = normalize_remote_path(cfg, extra, allow_root=True)
@@ -972,6 +998,7 @@ def main():
         "download-file": cmd_download_file,
         "sync-file": cmd_sync_file,
         "compare-file": cmd_compare_file,
+        "open-terminal": cmd_open_terminal,
         "download-remote": cmd_download_remote,
         "download-dir": cmd_download_dir,
         "upload-dir": cmd_upload_dir,

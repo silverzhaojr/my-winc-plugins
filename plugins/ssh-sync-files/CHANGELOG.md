@@ -14,6 +14,7 @@ First release.
 - Download directories with remote `tar`, and upload folders incrementally based on modification times. Skipped newer files are listed at the end so they can be handled individually.
 - Configure host, user, port, remote path, key, time offset and ignore rules in `.winc/ssh-sync-files.json`.
 - Download a single file or directory from a remote path, and compare directly with a remote file.
+- Open an interactive SSH terminal to the configured host in a Winc terminal tab; it uses the same SSH connection settings and allows normal interactive password, key passphrase and host key prompts. The interactive session itself is not written to the debug log.
 - Chinese and English interface and command output.
 - Support remote macOS/BSD hosts with BSD `stat -f` fallback, and avoid macOS AppleDouble `._*` entries in tar directory downloads with `COPYFILE_DISABLE=1`.
 
@@ -46,6 +47,7 @@ First release.
 - 使用远端 `tar` 下载目录，以及按修改时间增量上传文件夹；被跳过的较新文件会在末尾列出，方便按需单独处理。
 - 通过 `.winc/ssh-sync-files.json` 配置主机、用户、端口、远端路径、密钥、时间偏移和忽略规则。
 - 支持从远端路径下载单个文件或目录，并支持直接与远端文件比较。
+- 可在 Winc 终端标签中打开到配置主机的交互式 SSH 终端；使用相同的 SSH 连接配置，并支持交互式密码、密钥口令和主机密钥确认。交互会话内容不会写入调试日志。
 - 提供中文和英文界面及命令输出。
 - 支持 macOS/BSD 远端：`stat -c` 不可用时回退到 BSD `stat -f`，并使用 `COPYFILE_DISABLE=1` 避免 macOS 在 tar 目录下载中生成 `._*` AppleDouble 条目。
 
