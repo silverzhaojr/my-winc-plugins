@@ -83,7 +83,7 @@ Winc 声明式插件：把本地目录的**稀疏镜像**映射到远端目录�
 
 本地目录可以是**稀疏镜像**：只放常用文件即可，不需要把远端目录完整下载下来。Winc 的项目搜索只搜索本地这些文件。
 
-文件和文件夹命令会给 `ssh` 传 `BatchMode=yes`，不会卡在交互式密码提示上，请为这些命令使用 SSH key、ssh-agent 或 `~/.ssh/config`。（`SSH: Open Remote Terminal` 有意不传 `BatchMode=yes`，以便交互式输入密码、密钥口令和确认主机密钥。）其他 SSH 选项（例如 `ConnectTimeout`、`StrictHostKeyChecking`、`ProxyJump`）可按 OpenSSH 的常规方式写在 `~/.ssh/config` 中，并把 `host` 写成对应的 `Host` 别名。首次连接新主机时如提示主机密钥未知，可以先在 Winc 的 Remote SSH 里连接一次，或提前用 `ssh` 登录一次。
+文件和文件夹命令会给 `ssh` 传 `BatchMode=yes`，不会卡在交互式密码提示上，请为这些命令使用 SSH key、ssh-agent 或 `~/.ssh/config`。它们还会传 `ClearAllForwardings=yes`、`RemoteCommand=none`、`ForwardAgent=no`、`ForwardX11=no` 和 `PermitLocalCommand=no`，因此 `~/.ssh/config` 中的端口转发、agent/X11 转发以及 `RemoteCommand`/`LocalCommand` 设置不会影响传输。（`SSH: Open Remote Terminal` 有意不传 `BatchMode=yes`，以便交互式输入密码、密钥口令和确认主机密钥；它会保留转发设置，但会清除 `RemoteCommand` 以便执行进入初始目录的命令。）其他 SSH 选项（例如 `ConnectTimeout`、`StrictHostKeyChecking`、`ProxyJump`）可按 OpenSSH 的常规方式写在 `~/.ssh/config` 中，并把 `host` 写成对应的 `Host` 别名。首次连接新主机时如提示主机密钥未知，可以先在 Winc 的 Remote SSH 里连接一次，或提前用 `ssh` 登录一次。
 
 ## 插件设置
 

@@ -278,7 +278,14 @@ def ssh_cmd(cfg, remote_command):
         command.append("-v")
     if cfg.port is not None:
         command += ["-p", str(cfg.port)]
-    command += ["-o", "BatchMode=yes"]
+    command += [
+        "-o", "BatchMode=yes",
+        "-o", "ClearAllForwardings=yes",
+        "-o", "RemoteCommand=none",
+        "-o", "ForwardAgent=no",
+        "-o", "ForwardX11=no",
+        "-o", "PermitLocalCommand=no",
+    ]
     if cfg.key:
         command += ["-i", cfg.key]
     command += [cfg.host, remote_command]
@@ -759,7 +766,7 @@ def cmd_open_terminal(cfg, local, extra):
         "cd -- " + shlex.quote(target) + " 2>/dev/null || cd; "
         'exec "${SHELL:-/bin/sh}" -l'
     )
-    command = ["ssh", "-t"]
+    command = ["ssh", "-t", "-o", "RemoteCommand=none"]
     if LOGGER.level >= 2:
         command.append("-v")
     if cfg.port is not None:
