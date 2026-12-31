@@ -8,7 +8,7 @@
   // SSH port; optional, defaults to Port in the ssh config (22 by default)
   "port": 22,
 
-  // Remote root directory, corresponding to the local project root
+  // Remote root directory, corresponding to the local project root; a trailing / is optional
   "remote_path": "/srv/app/config",
 
   // Optional: path to the SSH private key, supports ~; defaults to ssh-agent or IdentityFile in the ssh config

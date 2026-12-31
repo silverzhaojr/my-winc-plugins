@@ -74,7 +74,7 @@ Winc 声明式插件：把本地目录的**稀疏镜像**映射到远端目录�
 | `host` | 主机名、IP，或 `~/.ssh/config` 中的 `Host` 别名 |
 | `user` | 用户名；与 `host` 拼成 `user@host`。可省略，省略时使用 ssh 配置中的 `User` 或默认用户名 |
 | `port` | SSH 端口，可省略；省略时使用 ssh 配置中的 `Port`（默认 22） |
-| `remote_path` | 远端对应的根目录，例如 `/srv/app/config` |
+| `remote_path` | 远端对应的根目录，例如 `/srv/app/config`；末尾的 `/` 可写可不写 |
 | `ssh_key_file` | SSH 私钥路径，支持 `~`，可省略以使用 ssh-agent 或 `~/.ssh/config` 中的 `IdentityFile` |
 | `remote_time_offset_in_hours` | 可选，表示“远端时间 = 本地时间 + 该值”，单位为小时，可为小数（如 `5.5`），可为负数；例如远端时钟快 2 小时填 `2`，慢 1 小时填 `-1`，省略为 0。比较/同步 mtime 时按此换算，上传写回远端 mtime 时加上偏移，下载到本地时扣除偏移 |
 | `ignore_regexes` | 忽略规则，正则数组；匹配对象是相对项目根目录的路径前面加 `/`（目录末尾再加 `/`），例如 `"/\\.git/"`、`"\\.bak$"`。仅用于过滤文件夹命令和目录遍历，不阻止对显式打开的单个文件执行命令。默认不忽略任何文件，可按需参考 `ssh-sync-files.json.example` |

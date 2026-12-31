@@ -74,7 +74,7 @@ Place `ssh-sync-files.json` under `.winc/` in the project root, i.e. `.winc/ssh-
 | `host` | Hostname, IP address, or a `Host` alias in `~/.ssh/config` |
 | `user` | Username; combined with `host` as `user@host`. Optional; when omitted, uses `User` from the ssh config or the default username |
 | `port` | SSH port, optional; when omitted, uses `Port` from the ssh config (default 22) |
-| `remote_path` | Root directory on the remote side, for example `/srv/app/config` |
+| `remote_path` | Root directory on the remote side, for example `/srv/app/config`; a trailing `/` is optional |
 | `ssh_key_file` | SSH private key path, supports `~`; omit to use ssh-agent or `IdentityFile` from `~/.ssh/config` |
 | `remote_time_offset_in_hours` | Optional; means "remote time = local time + value" in hours, decimals allowed (for example `5.5`), may be negative. For example, set `2` when the remote clock is 2 hours fast, or `-1` when 1 hour slow; omitted means 0. Used to convert mtimes for comparison/sync, added when writing remote mtimes on upload and subtracted when restoring local mtimes on download |
 | `ignore_regexes` | Ignore rules, array of regexes; matched against paths relative to the project root prefixed with `/` (directories also end with `/`), for example `"/\\.git/"`, `"\\.bak$"`. Only filters folder commands and directory traversal; it does not block single-file commands on an explicitly opened file. Nothing is ignored by default; see `ssh-sync-files.json.example` for common rules |

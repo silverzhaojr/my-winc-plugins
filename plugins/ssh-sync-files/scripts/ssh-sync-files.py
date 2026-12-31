@@ -224,7 +224,7 @@ class Config:
         remote = str(raw.get("remote_path") or "").strip()
         if not remote:
             fail(t("script.config.missing_remote_path"))
-        self.remote = remote.rstrip("/")
+        self.remote = remote.rstrip("/") or "/"
 
         offset = raw.get("remote_time_offset_in_hours")
         if offset in (None, ""):
@@ -345,7 +345,7 @@ def error_text(proc):
 
 def join_remote(cfg, rel):
     rel = rel.replace("\\", "/").lstrip("/")
-    return (cfg.remote + "/" + rel) if cfg.remote else "/" + rel
+    return posixpath.join(cfg.remote, rel)
 
 
 def local_path(cfg, rel):
@@ -400,7 +400,7 @@ def normalize_remote_path(cfg, value, allow_root=False):
         if allow_root:
             return ""
         fail(t("script.remote.empty_path"))
-    root = cfg.remote or "/"
+    root = cfg.remote
     if text.startswith("/"):
         if root != "/":
             if text == root:
@@ -761,7 +761,7 @@ def cmd_open_terminal(cfg, local, extra):
         fail(t("script.terminal.no_tty"))
     if not shutil.which("ssh"):
         fail(t("script.ssh.missing"))
-    target = cfg.remote or "/"
+    target = cfg.remote
     remote_command = (
         "cd -- " + shlex.quote(target) + " 2>/dev/null || cd; "
         'exec "${SHELL:-/bin/sh}" -l'
@@ -775,7 +775,7 @@ def cmd_open_terminal(cfg, local, extra):
         command += ["-i", cfg.key]
     command += [cfg.host, remote_command]
     LOGGER.debug(format_command(command))
-    print(t("script.terminal.connecting", host=cfg.host, path=cfg.remote or "/"))
+    print(t("script.terminal.connecting", host=cfg.host, path=cfg.remote))
     sys.stdout.flush()
     try:
         os.execvp("ssh", command)
@@ -788,7 +788,7 @@ def cmd_open_terminal(cfg, local, extra):
 def cmd_download_remote(cfg, local, extra):
     if extra.strip().replace("\\", "/").endswith("/"):
         rel_dir = normalize_remote_path(cfg, extra, allow_root=True)
-        remote_dir = join_remote(cfg, rel_dir) if rel_dir else (cfg.remote or "/")
+        remote_dir = join_remote(cfg, rel_dir) if rel_dir else cfg.remote
         download_remote_dir(cfg, rel_dir, remote_dir)
         return
     rel = normalize_remote_path(cfg, extra)
@@ -940,7 +940,7 @@ def cmd_upload_dir(cfg, local, extra):
     if not os.path.isdir(base):
         fail(t("script.folder.missing", path=local))
     files = list_local_files(cfg, rel_dir)
-    remote_dir = join_remote(cfg, rel_dir) if rel_dir else (cfg.remote or "/")
+    remote_dir = join_remote(cfg, rel_dir) if rel_dir else cfg.remote
     if not files:
         print(t("script.upload_dir.empty", path=remote_dir))
         return
@@ -990,7 +990,7 @@ def cmd_download_dir(cfg, local, extra):
     if extra:
         fail(t("script.extra_unexpected", action="download-dir"))
     rel_dir = folder_relative(cfg, local)
-    remote_dir = join_remote(cfg, rel_dir) if rel_dir else (cfg.remote or "/")
+    remote_dir = join_remote(cfg, rel_dir) if rel_dir else cfg.remote
     download_remote_dir(cfg, rel_dir, remote_dir)
 
 
