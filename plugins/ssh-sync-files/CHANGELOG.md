@@ -41,7 +41,7 @@ First release.
 - Upload failures show the upload command's own error output; debug logs keep raw ssh stderr for troubleshooting.
 - Diff cache files live under `winc-ssh-sync-files/` in the system temporary directory; files older than 7 days are cleaned up during later comparisons. Remote copies use the `REMOTE@` filename prefix.
 - Debug output lists files skipped by folder upload/download with the reason.
-- Requires Winc 0.4.0 or later. Local macOS and Linux are supported; local Windows and remote Windows are not supported.
+- Requires Winc 0.4.408 or later. Local macOS and Linux are supported; local Windows and remote Windows are not supported.
 - Commands work only in local Winc projects and are unavailable in Winc Remote SSH or WSL projects.
 
 ### 中文
@@ -81,5 +81,5 @@ First release.
 - 上传失败时显示上传命令自身的错误输出；调试日志保留原始 ssh stderr 便于排查。
 - 差异缓存位于系统临时目录的 `winc-ssh-sync-files/` 下，超过 7 天的旧文件会在后续比较时清理。远端副本使用 `REMOTE@` 文件名前缀。
 - 调试输出会列出文件夹上传/下载中跳过的文件及原因。
-- 需要 Winc 0.4.0 或更高版本。本机支持 macOS 和 Linux；暂不支持本地 Windows 和远端 Windows。
+- 需要 Winc 0.4.408 或更高版本。本机支持 macOS 和 Linux；暂不支持本地 Windows 和远端 Windows。
 - 命令仅在本机 Winc 项目中使用，在 Winc 远程 SSH 或 WSL 项目中不可用。

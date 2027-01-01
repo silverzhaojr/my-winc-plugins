@@ -6,7 +6,7 @@ Declarative Winc plugin that keeps a **sparse local mirror** of a remote directo
 
 ## Quick Start
 
-1. **Prepare your environment.** You need Winc 0.4.0 or later, local macOS or Linux, local `ssh` (OpenSSH) and `python3`, and SSH access to a remote POSIX shell.
+1. **Prepare your environment.** You need Winc 0.4.408 or later, local macOS or Linux, local `ssh` (OpenSSH) and `python3`, and SSH access to a remote POSIX shell.
 
    File transfers run non-interactively, so use SSH keys, ssh-agent or `~/.ssh/config`; `SSH: Open Remote Terminal` can still prompt for passwords and key passphrases. The `winc` command-line tool is only needed by `SSH: Diff Remote File` when `diffCommand` is left empty so it can open Winc's built-in diff; upload, download and sync work without it.
 2. **Create the config.** Open the folder that will hold your local sync files in Winc (it becomes the project root mapped to the remote `remote_path`), then run `SSH: Create Sync Config` from the command palette. Winc creates `.winc/ssh-sync-files.json` and opens it. Set at least:
@@ -23,7 +23,7 @@ You only need to keep the files you use locally; there is no need to download th
 
 ## Commands
 
-Most commands appear in context menus and the command palette; `SSH: Create Sync Config` is available from the command palette only. Transfer and terminal commands run in Winc's terminal panel (falling back to background notifications when the terminal module is not enabled); `SSH: Create Sync Config` runs in the background and opens the created file.
+Most commands appear in context menus and the command palette; context menu entries are grouped under the `SSH Sync Files` submenu, while `SSH: Create Sync Config` is available from the command palette only. Transfer and terminal commands run in Winc's terminal panel (falling back to background notifications when the terminal module is not enabled); `SSH: Create Sync Config` runs in the background and opens the created file.
 
 | Command | macOS | Linux | Requires confirmation | Action |
 |---|---|---|---|---|
@@ -103,7 +103,7 @@ Configure these in Winc's plugin settings page. By default they apply to all pro
 | Local host | macOS and Linux |
 | Remote host | Linux / OpenWrt with GNU or BusyBox tools, and macOS / BSD with BSD `stat` (FreeBSD/OpenBSD are not machine-tested) |
 
-- **Winc 0.4.0 or later** is required.
+- **Winc 0.4.408 or later** is required.
 - **Local Windows is not supported yet.** The manifest declares only `macos` and `linux`.
 - **Remote Windows is not supported.** The remote side must provide a POSIX shell and POSIX tools.
 - **Commands run only in local Winc projects.** They use the plugin's local script and are unavailable in Winc Remote SSH or WSL projects; the plugin opens its own SSH connection instead.

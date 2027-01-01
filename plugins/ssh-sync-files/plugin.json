@@ -5,7 +5,7 @@
   "id": "silverzhaojr.ssh-sync-files",
   "name": "%plugin.name%",
   "version": "0.1.0",
-  "winc": ">=0.4.0",
+  "winc": ">=0.4.408",
   "license": "GPL-3.0-or-later",
   "description": "%plugin.description%",
   "categories": [
@@ -312,7 +312,8 @@
           "file",
           "editor",
           "tab"
-        ]
+        ],
+        "group": true
       },
       {
         "command": "download-file",
@@ -320,7 +321,8 @@
           "file",
           "editor",
           "tab"
-        ]
+        ],
+        "group": true
       },
       {
         "command": "sync-file",
@@ -328,7 +330,8 @@
           "file",
           "editor",
           "tab"
-        ]
+        ],
+        "group": true
       },
       {
         "command": "compare-file",
@@ -336,7 +339,8 @@
           "file",
           "editor",
           "tab"
-        ]
+        ],
+        "group": true
       },
       {
         "command": "open-terminal",
@@ -346,28 +350,32 @@
           "tab",
           "folder",
           "project"
-        ]
+        ],
+        "group": true
       },
       {
         "command": "download-remote",
         "where": [
           "folder",
           "project"
-        ]
+        ],
+        "group": true
       },
       {
         "command": "download-dir",
         "where": [
           "folder",
           "project"
-        ]
+        ],
+        "group": true
       },
       {
         "command": "upload-dir",
         "where": [
           "folder",
           "project"
-        ]
+        ],
+        "group": true
       }
     ],
     "keybindings": [
