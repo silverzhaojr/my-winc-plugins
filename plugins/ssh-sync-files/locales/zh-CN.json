@@ -31,7 +31,7 @@
   "confirm.sync-file": "按较新的一侧同步当前文件（上传或下载）？",
   "confirm.download-dir": "下载与所选文件夹对应的远端文件夹？本地缺失或比远端旧的文件会被写入；本地较新的文件会保留。",
   "confirm.upload-dir": "上传所选文件夹中远端缺失或本地较新的文件？修改时间更新的远端文件会保留；不会删除其他远端文件。",
-  "script.usage": "用法：ssh-sync-files.py <操作> <本地文件> <项目根目录> [附加参数]",
+  "script.usage": "用法：ssh_sync_files.py <操作> <本地文件> <项目根目录> [附加参数]",
   "script.bad_root": "项目根目录不存在：{path}",
   "script.unknown_action": "未知操作：{action}",
   "script.extra_unexpected": "{action} 不接受额外参数",

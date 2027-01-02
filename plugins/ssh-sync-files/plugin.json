@@ -20,7 +20,7 @@
       "kind": "process",
       "command": "python3",
       "args": [
-        "${plugin:dir}/scripts/ssh-sync-files.py"
+        "${plugin:dir}/scripts/ssh_sync_files.py"
       ]
     },
     {
@@ -90,7 +90,7 @@
         "title": "%command.create-config%",
         "command": "python3",
         "args": [
-          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "${plugin:dir}/scripts/ssh_sync_files.py",
           "create-config",
           "",
           "${project:root}",
@@ -115,7 +115,7 @@
         "title": "%command.upload-file%",
         "command": "python3",
         "args": [
-          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "${plugin:dir}/scripts/ssh_sync_files.py",
           "upload-file",
           "${file:path}",
           "${project:root}"
@@ -139,7 +139,7 @@
         "title": "%command.download-file%",
         "command": "python3",
         "args": [
-          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "${plugin:dir}/scripts/ssh_sync_files.py",
           "download-file",
           "${file:path}",
           "${project:root}"
@@ -163,7 +163,7 @@
         "title": "%command.sync-file%",
         "command": "python3",
         "args": [
-          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "${plugin:dir}/scripts/ssh_sync_files.py",
           "sync-file",
           "${file:path}",
           "${project:root}"
@@ -188,7 +188,7 @@
         "title": "%command.compare-file%",
         "command": "python3",
         "args": [
-          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "${plugin:dir}/scripts/ssh_sync_files.py",
           "compare-file",
           "${file:path}",
           "${project:root}"
@@ -212,7 +212,7 @@
         "title": "%command.open-terminal%",
         "command": "python3",
         "args": [
-          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "${plugin:dir}/scripts/ssh_sync_files.py",
           "open-terminal",
           "",
           "${project:root}"
@@ -235,7 +235,7 @@
         "title": "%command.download-remote%",
         "command": "python3",
         "args": [
-          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "${plugin:dir}/scripts/ssh_sync_files.py",
           "download-remote",
           "",
           "${project:root}",
@@ -260,7 +260,7 @@
         "title": "%command.download-dir%",
         "command": "python3",
         "args": [
-          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "${plugin:dir}/scripts/ssh_sync_files.py",
           "download-dir",
           "${file:path}",
           "${project:root}"
@@ -284,7 +284,7 @@
         "title": "%command.upload-dir%",
         "command": "python3",
         "args": [
-          "${plugin:dir}/scripts/ssh-sync-files.py",
+          "${plugin:dir}/scripts/ssh_sync_files.py",
           "upload-dir",
           "${file:path}",
           "${project:root}"

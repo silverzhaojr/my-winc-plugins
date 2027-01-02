@@ -31,7 +31,7 @@
   "confirm.sync-file": "Sync the current file with the newer side (upload or download)?",
   "confirm.download-dir": "Download the remote folder matching the selected folder? Files missing locally or older than the remote copy are written; newer local files are kept.",
   "confirm.upload-dir": "Upload files in the selected folder that are missing or newer on the remote side? Remote files with newer modification times are kept; other remote files are not deleted.",
-  "script.usage": "Usage: ssh-sync-files.py <action> <local-file> <project-root> [extra]",
+  "script.usage": "Usage: ssh_sync_files.py <action> <local-file> <project-root> [extra]",
   "script.bad_root": "Project root does not exist: {path}",
   "script.unknown_action": "Unknown action: {action}",
   "script.extra_unexpected": "{action} does not accept an extra argument",
