@@ -26,8 +26,36 @@ PLUGIN_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOCALES_DIR = os.path.join(PLUGIN_DIR, "locales")
 
 
+def skip_jsonc_trivia(text, i):
+    """Skip whitespace and // or /* */ comments starting at i."""
+    n = len(text)
+    while i < n:
+        if text[i] in " \t\r\n":
+            i += 1
+        elif text.startswith("//", i):
+            i = text.find("\n", i)
+            if i < 0:
+                return n
+        elif text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            if j < 0:
+                line = text.count("\n", 0, i) + 1
+                column = i - text.rfind("\n", 0, i)
+                raise ValueError(
+                    "unterminated block comment at line %d column %d" % (line, column)
+                )
+            i = j + 2
+        else:
+            break
+    return i
+
+
 def strip_jsonc(text):
-    """Remove // and /* */ comments outside strings and trailing commas."""
+    """Replace comments outside strings and trailing commas with spaces.
+
+    Output has the same length as input and keeps every newline, so offsets
+    and line/column numbers reported by json.loads match the original text.
+    """
     out = []
     i = 0
     n = len(text)
@@ -35,30 +63,34 @@ def strip_jsonc(text):
     escaped = False
     while i < n:
         c = text[i]
+        blank_end = None
         if in_string:
-            out.append(c)
             if escaped:
                 escaped = False
             elif c == "\\":
                 escaped = True
             elif c == '"':
                 in_string = False
-            i += 1
+        elif c == '"':
+            in_string = True
+        elif c == "\ufeff" and i == 0:
+            # Replace a leading BOM with a space to keep offsets unchanged.
+            c = " "
+        elif c == "/":
+            j = skip_jsonc_trivia(text, i)
+            if j > i:
+                blank_end = j
+        elif c == ",":
+            j = skip_jsonc_trivia(text, i + 1)
+            if j < n and text[j] in "}]":
+                blank_end = j
+        if blank_end is not None:
+            out.append("".join(ch if ch in "\r\n" else " " for ch in text[i:blank_end]))
+            i = blank_end
         else:
-            if c == '"':
-                in_string = True
-                out.append(c)
-                i += 1
-            elif c == "/" and i + 1 < n and text[i + 1] == "/":
-                j = text.find("\n", i)
-                i = n if j < 0 else j
-            elif c == "/" and i + 1 < n and text[i + 1] == "*":
-                j = text.find("*/", i + 2)
-                i = n if j < 0 else j + 2
-            else:
-                out.append(c)
-                i += 1
-    return re.sub(r",(\s*[}\]])", r"\1", "".join(out))
+            out.append(c)
+            i += 1
+    return "".join(out)
 
 
 def language_from_tag(value):
